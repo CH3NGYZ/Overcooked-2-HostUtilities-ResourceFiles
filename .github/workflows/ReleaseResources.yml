@@ -175,16 +175,17 @@ jobs:
           path: artifacts/resources/
           if-no-files-found: ignore
 
-  sync-2-gitee:
-    needs: release
-    uses: ./.github/workflows/Sync2Gitee.yml
-    with:
-      tag: ${{ needs.release.outputs.tag }}
-    secrets:
-      GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+  # sync-2-gitee:
+  #   needs: release
+  #   uses: ./.github/workflows/Sync2Gitee.yml
+  #   with:
+  #     tag: ${{ needs.release.outputs.tag }}
+  #   secrets:
+  #     GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
 
   update-index:
-    needs: [release, sync-2-gitee]
+    needs: [release]
+    # needs: [release, sync-2-gitee]
     uses: ./.github/workflows/SyncResourceIndex.yml
     with:
       resource_source_ref: ${{ needs.release.outputs.source_ref }}
